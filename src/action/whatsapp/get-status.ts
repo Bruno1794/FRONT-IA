@@ -14,6 +14,6 @@ export default async function getStatus() {
             'Authorization': `Bearer ${token.get('token')?.value}`,
         }
     })
-    const {status} = await response.json();
-    return {status}
+    const {state} = await response.json();
+    return {state}
 }

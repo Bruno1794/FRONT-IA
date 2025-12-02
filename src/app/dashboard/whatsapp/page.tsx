@@ -13,9 +13,9 @@ export default function WhasPage() {
 
         const interval = setInterval(async () => {
             try {
-                const {status} = await getStatus();
+                const {state} = await getStatus();
 
-                if (status === "Ready") {
+                if (state === "Ready") {
                     setConnected(true);
                     setQrCode(null);
                     clearInterval(interval);
