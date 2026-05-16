@@ -8,6 +8,7 @@ export function POST_LOGIN() {
     };
 
 }
+
 export function GET_USER() {
     return {
         url: API_URL + '/usuarios',
@@ -56,6 +57,22 @@ export function GET_CLIENTES(page: number, pesquisa?: string, filtro?: string) {
 
 }
 
+export function GET_TRANSACTIONS(status?: string, date_from?: string, date_to?: string, search?: string, page?: number) {
+
+    const params = new URLSearchParams();
+
+    if (status) params.append("status", status);
+    if (date_from) params.append("date_from", date_from);
+    if (date_to) params.append("date_to", date_to);
+    if (search) params.append("search", search);
+    if (page) params.append("page", String(page));
+    return {
+        url: `${API_URL}/trasacoes?${params.toString()}`,
+
+    };
+
+}
+
 export function GET_CLIENTES_NOVOS() {
     return {
         url: API_URL + `/lista-novos-clientes`,
@@ -63,7 +80,8 @@ export function GET_CLIENTES_NOVOS() {
     };
 
 }
-export function  GET_CONT_CLIENT(filtro:string) {
+
+export function GET_CONT_CLIENT(filtro: string) {
     return {
         url: API_URL + `/contagem?filtro=${filtro}`,
 
@@ -86,6 +104,7 @@ export function SHOW_CLIENTES(value: number) {
     };
 
 }
+
 export function PUT_CLIENTES(value: number) {
     return {
         url: API_URL + `/clientes/${value}`,
@@ -101,6 +120,7 @@ export function PUT_ATIVA(value: number) {
     };
 
 }
+
 export function DELETE_CLIENTE(value: number) {
     return {
         url: API_URL + `/cleintes-delete/${value}`,
@@ -116,6 +136,7 @@ export function PUT_RENOVAR(value: number) {
     };
 
 }
+
 export function GET_PAGAMENTOS(value: number, pesquisa?: string, page?: number) {
     return {
         url: API_URL + `/payments/${value}?pesquisa=${pesquisa}&page=${page}`,
@@ -123,13 +144,15 @@ export function GET_PAGAMENTOS(value: number, pesquisa?: string, page?: number) 
     };
 
 }
-export function  GET_DADOS_PAGAMENTO(filtro:string) {
+
+export function GET_DADOS_PAGAMENTO(filtro: string) {
     return {
         url: API_URL + `/pagamentos-dados?filtro=${filtro}`,
 
     };
 
 }
+
 export function PUT_STATUS(value: number) {
     return {
         url: API_URL + `/update-status/${value}`,
@@ -170,6 +193,7 @@ export function GET_NOTICIES(pesquisa?: string, page?: number) {
     };
 
 }
+
 export function DELETE_NOTICIES(value: number) {
     return {
         url: API_URL + `/noficacoes/${value}`,
@@ -177,6 +201,7 @@ export function DELETE_NOTICIES(value: number) {
     };
 
 }
+
 export function POST_NOTICIES() {
     return {
         url: API_URL + `/noficacoes`,
@@ -184,6 +209,7 @@ export function POST_NOTICIES() {
     };
 
 }
+
 export function SHOW_NOTICIES(value: number) {
     return {
         url: API_URL + `/noficacoes/${value}`,
@@ -191,6 +217,7 @@ export function SHOW_NOTICIES(value: number) {
     };
 
 }
+
 export function PUT_NOTICIES(value: number) {
     return {
         url: API_URL + `/noficacoes/${value}`,

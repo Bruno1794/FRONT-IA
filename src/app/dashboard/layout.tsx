@@ -88,6 +88,13 @@ export default function LayoutSistema({children}: { children: ReactNode }) {
                                 Clientes
                             </li>
                         </Link>
+                        <Link href="/dashboard/fast">
+                            <li onClick={() => setIsSidebarOpen(false)} className={`${styles.Liimg}
+                             ${pathname.startsWith('/dashboard/fast') ? styles.activeTeste : ''}`}>
+                                <Image src="/img/pagamento.png" alt="" width={16} height={16}/>
+                                Fast
+                            </li>
+                        </Link>
                     </ul>
                 </nav>
             </aside>
