@@ -1,5 +1,5 @@
-//export const API_URL = "http://localhost:8000/api";
-export const API_URL = "https://api.codeacode.com.br/api";
+export const API_URL = "http://localhost:8000/api";
+//export const API_URL = "https://api.codeacode.com.br/api";
 
 export function POST_LOGIN() {
     return {
@@ -36,6 +36,14 @@ export function POST_SETTINGS() {
 export function POST_QRCODE() {
     return {
         url: API_URL + '/qrcode',
+
+    };
+
+}
+
+export function GET_QRCODE_KIRO() {
+    return {
+        url: API_URL + '/criasessao-kirago',
 
     };
 
